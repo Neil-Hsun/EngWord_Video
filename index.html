@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英文單字語音播放器</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: #121212;
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+    margin-bottom: 24px;
+    color: #90caf9;
+    text-align: center;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 420px;
+  }
+
+  /* 單字顯示區 */
+  .word-display {
+    background: #1e1e1e;
+    border-radius: 16px;
+    padding: 40px 24px;
+    text-align: center;
+    margin-bottom: 20px;
+    min-height: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,.4);
+  }
+
+  .word-en {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+    word-break: break-word;
+  }
+
+  .word-zh {
+    font-size: 1.5rem;
+    color: #aaa;
+  }
+
+  .word-index {
+    font-size: 0.85rem;
+    color: #555;
+    margin-top: 14px;
+  }
+
+  /* 控制按鈕列 */
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    background: #2a2a2a;
+    color: #e0e0e0;
+    border: 1px solid #444;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background .2s, border-color .2s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:hover { background: #383838; border-color: #666; }
+  button:active { background: #444; }
+
+  button.primary {
+    background: #1976d2;
+    border-color: #1976d2;
+    color: #fff;
+    min-width: 80px;
+  }
+
+  button.primary:hover { background: #1565c0; }
+
+  button.playing {
+    background: #c62828;
+    border-color: #c62828;
+  }
+
+  button.playing:hover { background: #b71c1c; }
+
+  /* 設定區 */
+  .settings {
+    background: #1e1e1e;
+    border-radius: 16px;
+    padding: 20px 24px;
+    box-shadow: 0 4px 20px rgba(0,0,0,.4);
+  }
+
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .setting-row:last-child { margin-bottom: 0; }
+
+  .setting-label {
+    font-size: 0.9rem;
+    color: #aaa;
+    min-width: 80px;
+  }
+
+  .setting-row select,
+  .setting-row input[type="range"] {
+    background: #2a2a2a;
+    color: #e0e0e0;
+    border: 1px solid #444;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .setting-row select { min-width: 140px; }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: #444;
+    outline: none;
+    flex: 1;
+    max-width: 160px;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #1976d2;
+    cursor: pointer;
+  }
+
+  .speed-val {
+    font-size: 0.85rem;
+    color: #90caf9;
+    min-width: 36px;
+    text-align: right;
+  }
+
+  /* 進度條 */
+  .progress-bar {
+    width: 100%;
+    height: 4px;
+    background: #333;
+    border-radius: 2px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+
+  .progress-bar .fill {
+    height: 100%;
+    background: #1976d2;
+    border-radius: 2px;
+    transition: width .3s;
+  }
+
+  /* RWD */
+  @media (max-width: 480px) {
+    .word-en { font-size: 2rem; }
+    .word-zh { font-size: 1.2rem; }
+    button { padding: 10px 14px; font-size: 0.9rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>英文單字語音播放器</h1>
+
+  <div class="word-display">
+    <div class="word-en" id="wordEn">載入中...</div>
+    <div class="word-zh" id="wordZh"></div>
+    <div class="word-index" id="wordIndex"></div>
+  </div>
+
+  <div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+
+  <div class="controls">
+    <button id="btnPrev" title="上一個">&#9664;&#9664; 上一個</button>
+    <button id="btnPlay" class="primary" title="播放">&#9654; 播放</button>
+    <button id="btnNext" title="下一個">下一個 &#9654;&#9654;</button>
+  </div>
+
+  <div class="settings">
+    <div class="setting-row">
+      <span class="setting-label">播放模式</span>
+      <select id="modeSelect">
+        <option value="both">英文 + 中文</option>
+        <option value="en">只唸英文</option>
+        <option value="zh">只唸中文</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">自動播放</span>
+      <select id="autoPlay">
+        <option value="0">關閉</option>
+        <option value="1">開啟</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">重複次數</span>
+      <select id="repeatCount">
+        <option value="1">1 次</option>
+        <option value="2">2 次</option>
+        <option value="3" selected>3 次</option>
+        <option value="5">5 次</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">單字間隔</span>
+      <input type="range" id="intervalRange" min="0.5" max="5" step="0.5" value="1.5">
+      <span class="speed-val" id="intervalVal">1.5s</span>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">語速</span>
+      <input type="range" id="speedRange" min="0.5" max="1.5" step="0.1" value="0.9">
+      <span class="speed-val" id="speedVal">0.9x</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  let words = [];
+  let currentIndex = 0;
+  let isPlaying = false;   // 正在唸單字
+  let autoMode = false;    // 自動連續播放
+  let pendingTimeout = null;
+
+  const synth = window.speechSynthesis;
+
+  // DOM
+  const elEn = document.getElementById('wordEn');
+  const elZh = document.getElementById('wordZh');
+  const elIdx = document.getElementById('wordIndex');
+  const elProgress = document.getElementById('progressFill');
+  const btnPlay = document.getElementById('btnPlay');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const modeSelect = document.getElementById('modeSelect');
+  const autoSelect = document.getElementById('autoPlay');
+  const speedRange = document.getElementById('speedRange');
+  const speedVal = document.getElementById('speedVal');
+  const repeatCount = document.getElementById('repeatCount');
+  const intervalRange = document.getElementById('intervalRange');
+  const intervalVal = document.getElementById('intervalVal');
+
+  // 載入單字
+  fetch('words.json')
+    .then(r => r.json())
+    .then(data => {
+      words = data;
+      showWord();
+    })
+    .catch(() => {
+      elEn.textContent = '無法載入單字';
+    });
+
+  function showWord() {
+    if (!words.length) return;
+    const w = words[currentIndex];
+    elEn.textContent = w.en;
+    elZh.textContent = w.zh;
+    elIdx.textContent = `${currentIndex + 1} / ${words.length}`;
+    elProgress.style.width = ((currentIndex + 1) / words.length * 100) + '%';
+  }
+
+  // 語音工具
+  function speak(text, lang) {
+    return new Promise(resolve => {
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = lang;
+      utt.rate = parseFloat(speedRange.value);
+
+      // 嘗試找到對應語音
+      const voices = synth.getVoices();
+      const match = voices.find(v => v.lang.startsWith(lang.split('-')[0]) && v.lang.includes(lang.split('-')[1] || ''));
+      if (match) utt.voice = match;
+
+      utt.onend = resolve;
+      utt.onerror = resolve;
+      synth.speak(utt);
+    });
+  }
+
+  function delay(ms) {
+    return new Promise(resolve => {
+      pendingTimeout = setTimeout(resolve, ms);
+    });
+  }
+
+  async function speakOnce(w) {
+    const mode = modeSelect.value;
+    if (mode === 'both' || mode === 'en') {
+      await speak(w.en, 'en-US');
+    }
+    if (mode === 'both') {
+      await delay(500);
+    }
+    if (mode === 'both' || mode === 'zh') {
+      await speak(w.zh, 'zh-TW');
+    }
+  }
+
+  async function playCurrentWord() {
+    if (!words.length) return;
+    isPlaying = true;
+    updatePlayButton();
+
+    const w = words[currentIndex];
+    const repeat = parseInt(repeatCount.value);
+    const intervalMs = parseFloat(intervalRange.value) * 1000;
+
+    synth.cancel(); // 停掉殘留語音
+
+    for (let i = 0; i < repeat; i++) {
+      if (!isPlaying) return;
+      await speakOnce(w);
+      if (i < repeat - 1) {
+        await delay(800);
+      }
+    }
+
+    isPlaying = false;
+    updatePlayButton();
+
+    // 自動播放：唸完後前進到下一個
+    if (autoMode && currentIndex < words.length - 1) {
+      await delay(intervalMs);
+      currentIndex++;
+      showWord();
+      playCurrentWord();
+    } else if (autoMode && currentIndex >= words.length - 1) {
+      autoMode = false;
+      autoSelect.value = '0';
+    }
+  }
+
+  function stopPlaying() {
+    synth.cancel();
+    clearTimeout(pendingTimeout);
+    isPlaying = false;
+    autoMode = false;
+    autoSelect.value = '0';
+    updatePlayButton();
+  }
+
+  function updatePlayButton() {
+    if (isPlaying) {
+      btnPlay.innerHTML = '&#9632; 停止';
+      btnPlay.classList.add('playing');
+    } else {
+      btnPlay.innerHTML = '&#9654; 播放';
+      btnPlay.classList.remove('playing');
+    }
+  }
+
+  // 事件
+  btnPlay.addEventListener('click', () => {
+    if (isPlaying) {
+      stopPlaying();
+    } else {
+      playCurrentWord();
+    }
+  });
+
+  btnPrev.addEventListener('click', () => {
+    stopPlaying();
+    if (currentIndex > 0) currentIndex--;
+    showWord();
+  });
+
+  btnNext.addEventListener('click', () => {
+    stopPlaying();
+    if (currentIndex < words.length - 1) currentIndex++;
+    showWord();
+  });
+
+  autoSelect.addEventListener('change', () => {
+    autoMode = autoSelect.value === '1';
+    if (autoMode && !isPlaying) {
+      playCurrentWord();
+    }
+  });
+
+  speedRange.addEventListener('input', () => {
+    speedVal.textContent = parseFloat(speedRange.value).toFixed(1) + 'x';
+  });
+
+  intervalRange.addEventListener('input', () => {
+    intervalVal.textContent = parseFloat(intervalRange.value).toFixed(1) + 's';
+  });
+
+  // 確保語音列表載入（部分瀏覽器延遲載入）
+  if (synth.onvoiceschanged !== undefined) {
+    synth.onvoiceschanged = () => {};
+  }
+})();
+</script>
+</body>
+</html>

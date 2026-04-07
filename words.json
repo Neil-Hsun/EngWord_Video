@@ -1,0 +1,826 @@
+[
+  {
+    "en": "abandon",
+    "zh": "放棄"
+  },
+  {
+    "en": "ability",
+    "zh": "能力"
+  },
+  {
+    "en": "achieve",
+    "zh": "達成"
+  },
+  {
+    "en": "benefit",
+    "zh": "利益"
+  },
+  {
+    "en": "challenge",
+    "zh": "挑戰"
+  },
+  {
+    "en": "communicate",
+    "zh": "溝通"
+  },
+  {
+    "en": "determine",
+    "zh": "決定"
+  },
+  {
+    "en": "environment",
+    "zh": "環境"
+  },
+  {
+    "en": "experience",
+    "zh": "經驗"
+  },
+  {
+    "en": "frequent",
+    "zh": "頻繁的"
+  },
+  {
+    "en": "generate",
+    "zh": "產生"
+  },
+  {
+    "en": "implement",
+    "zh": "實施"
+  },
+  {
+    "en": "knowledge",
+    "zh": "知識"
+  },
+  {
+    "en": "maintain",
+    "zh": "維持"
+  },
+  {
+    "en": "opportunity",
+    "zh": "機會"
+  },
+  {
+    "en": "perspective",
+    "zh": "觀點"
+  },
+  {
+    "en": "recognize",
+    "zh": "辨認"
+  },
+  {
+    "en": "significant",
+    "zh": "重要的"
+  },
+  {
+    "en": "on demand and scale easily",
+    "zh": "需求量大且易於擴展"
+  },
+  {
+    "en": "revolutionized",
+    "zh": "徹底改變"
+  },
+  {
+    "en": "warmup",
+    "zh": "熱身"
+  },
+  {
+    "en": "move on",
+    "zh": "繼續前進"
+  },
+  {
+    "en": "troubleshooting",
+    "zh": "故障排除"
+  },
+  {
+    "en": "overview",
+    "zh": "概述"
+  },
+  {
+    "en": "infrastructure",
+    "zh": "基礎建設"
+  },
+  {
+    "en": "compliance",
+    "zh": "遵守"
+  },
+  {
+    "en": "proximity",
+    "zh": "鄰近性"
+  },
+  {
+    "en": "privilege",
+    "zh": "特權"
+  },
+  {
+    "en": "authentication",
+    "zh": "驗證"
+  },
+  {
+    "en": "essentials",
+    "zh": "要點"
+  },
+  {
+    "en": "tolerant",
+    "zh": "寬容"
+  },
+  {
+    "en": "scalable",
+    "zh": "可擴充的"
+  },
+  {
+    "en": "demonstrations",
+    "zh": "示範"
+  },
+  {
+    "en": "terminology",
+    "zh": "術語"
+  },
+  {
+    "en": "transcript",
+    "zh": "副本"
+  },
+  {
+    "en": "real-life",
+    "zh": "現實生活中"
+  },
+  {
+    "en": "solid",
+    "zh": "堅硬的"
+  },
+  {
+    "en": "dig",
+    "zh": "挖掘"
+  },
+  {
+    "en": "duration",
+    "zh": "期間"
+  },
+  {
+    "en": "reinforce",
+    "zh": "加強"
+  },
+  {
+    "en": "principal",
+    "zh": "主要的"
+  },
+  {
+    "en": "industries",
+    "zh": "產業"
+  },
+  {
+    "en": "assume",
+    "zh": "認為"
+  },
+  {
+    "en": "advisor",
+    "zh": "顧問"
+  },
+  {
+    "en": "guidelines",
+    "zh": "指南"
+  },
+  {
+    "en": "proper",
+    "zh": "恰當"
+  },
+  {
+    "en": "regard",
+    "zh": "看待"
+  },
+  {
+    "en": "practice",
+    "zh": "實踐"
+  },
+  {
+    "en": "lecture",
+    "zh": "演講"
+  },
+  {
+    "en": "corporate",
+    "zh": "公司的"
+  },
+  {
+    "en": "panic",
+    "zh": "恐慌"
+  },
+  {
+    "en": "reserve",
+    "zh": "預定"
+  },
+  {
+    "en": "contact",
+    "zh": "接觸"
+  },
+  {
+    "en": "migrate",
+    "zh": "遷移"
+  },
+  {
+    "en": "dedicate",
+    "zh": "投入"
+  },
+  {
+    "en": "underlying",
+    "zh": "潛在的"
+  },
+  {
+    "en": "overall",
+    "zh": "全面的"
+  },
+  {
+    "en": "placement",
+    "zh": "放置"
+  },
+  {
+    "en": "spread",
+    "zh": "傳播"
+  },
+  {
+    "en": "clarification",
+    "zh": "澄清"
+  },
+  {
+    "en": "hibernate",
+    "zh": "休眠"
+  },
+  {
+    "en": "regarding",
+    "zh": "關於"
+  },
+  {
+    "en": "attached",
+    "zh": "附屬的"
+  },
+  {
+    "en": "detach",
+    "zh": "分離"
+  },
+  {
+    "en": "restore",
+    "zh": "恢復"
+  },
+  {
+    "en": "retention",
+    "zh": "保留"
+  },
+  {
+    "en": "tier",
+    "zh": "層"
+  },
+  {
+    "en": "industry",
+    "zh": "產業"
+  },
+  {
+    "en": "innovations",
+    "zh": "創新"
+  },
+  {
+    "en": "integration",
+    "zh": "整合"
+  },
+  {
+    "en": "illustrates",
+    "zh": "說明"
+  },
+  {
+    "en": "composition",
+    "zh": "成分、組合"
+  },
+  {
+    "en": "apart",
+    "zh": "分開"
+  },
+  {
+    "en": "versus",
+    "zh": "相對"
+  },
+  {
+    "en": "reflect",
+    "zh": "反應"
+  },
+  {
+    "en": "cumulative",
+    "zh": "累計"
+  },
+  {
+    "en": "coordinating",
+    "zh": "協調"
+  },
+  {
+    "en": "simultaneously",
+    "zh": "同時地"
+  },
+  {
+    "en": "prototype",
+    "zh": "原型"
+  },
+  {
+    "en": "desired",
+    "zh": "想要的"
+  },
+  {
+    "en": "award",
+    "zh": "獲獎"
+  },
+  {
+    "en": "outstanding",
+    "zh": "傑出的"
+  },
+  {
+    "en": "encryption",
+    "zh": "加密"
+  },
+  {
+    "en": "provision",
+    "zh": "條款"
+  },
+  {
+    "en": "eligible",
+    "zh": "合格的"
+  },
+  {
+    "en": "capability",
+    "zh": "能力"
+  },
+  {
+    "en": "persona",
+    "zh": "角色"
+  },
+  {
+    "en": "ultra",
+    "zh": "極端的、極度的"
+  },
+  {
+    "en": "affinity",
+    "zh": "親和力"
+  },
+  {
+    "en": "certificated",
+    "zh": "認證、保證"
+  },
+  {
+    "en": "transit",
+    "zh": "轉換、通過"
+  },
+  {
+    "en": "deregistration",
+    "zh": "註銷"
+  },
+  {
+    "en": "frontier",
+    "zh": "邊境"
+  },
+  {
+    "en": "puzzled",
+    "zh": "困惑"
+  },
+  {
+    "en": "investigate",
+    "zh": "調查"
+  },
+  {
+    "en": "standby",
+    "zh": "支援"
+  },
+  {
+    "en": "proprietary",
+    "zh": "所有權"
+  },
+  {
+    "en": "comprehend",
+    "zh": "理解"
+  },
+  {
+    "en": "intensive",
+    "zh": "強烈的"
+  },
+  {
+    "en": "outage",
+    "zh": "停電"
+  },
+  {
+    "en": "registrar",
+    "zh": "登記員"
+  },
+  {
+    "en": "renew",
+    "zh": "更新"
+  },
+  {
+    "en": "failover",
+    "zh": "故障轉移"
+  },
+  {
+    "en": "continent",
+    "zh": "大陸"
+  },
+  {
+    "en": "immersion",
+    "zh": "沒入"
+  },
+  {
+    "en": "regulatory",
+    "zh": "監管"
+  },
+  {
+    "en": "landscape",
+    "zh": "景象"
+  },
+  {
+    "en": "macro",
+    "zh": "宏觀"
+  },
+  {
+    "en": "exclusion",
+    "zh": "排除"
+  },
+  {
+    "en": "approve",
+    "zh": "核准"
+  },
+  {
+    "en": "harmful",
+    "zh": "有害"
+  },
+  {
+    "en": "misconduct",
+    "zh": "不當行為"
+  },
+  {
+    "en": "insults",
+    "zh": "污辱"
+  },
+  {
+    "en": "mocking",
+    "zh": "嘲笑"
+  },
+  {
+    "en": "injury",
+    "zh": "受傷"
+  },
+  {
+    "en": "inflict",
+    "zh": "造成"
+  },
+  {
+    "en": "instructions",
+    "zh": "指示"
+  },
+  {
+    "en": "robust",
+    "zh": "健全"
+  },
+  {
+    "en": "phrase",
+    "zh": "短語"
+  },
+  {
+    "en": "invert",
+    "zh": "反轉"
+  },
+  {
+    "en": "resolvers",
+    "zh": "解析器"
+  },
+  {
+    "en": "penalty",
+    "zh": "懲罰"
+  },
+  {
+    "en": "density",
+    "zh": "密度"
+  },
+  {
+    "en": "reveal",
+    "zh": "揭示"
+  },
+  {
+    "en": "diversity",
+    "zh": "多樣性"
+  },
+  {
+    "en": "preliminary",
+    "zh": "初步的"
+  },
+  {
+    "en": "insights",
+    "zh": "見解"
+  },
+  {
+    "en": "anomalous",
+    "zh": "異常的"
+  },
+  {
+    "en": "leakage",
+    "zh": "洩漏"
+  },
+  {
+    "en": "occupation",
+    "zh": "職業"
+  },
+  {
+    "en": "conflicts",
+    "zh": "衝突"
+  },
+  {
+    "en": "comfortable",
+    "zh": "舒適的"
+  },
+  {
+    "en": "mindset",
+    "zh": "心態"
+  },
+  {
+    "en": "downtime",
+    "zh": "停機時間"
+  },
+  {
+    "en": "proceed",
+    "zh": "繼續"
+  },
+  {
+    "en": "stateless",
+    "zh": "無狀態的"
+  },
+  {
+    "en": "stateful",
+    "zh": "有狀態的"
+  },
+  {
+    "en": "lazy",
+    "zh": "懶惰的"
+  },
+  {
+    "en": "survive",
+    "zh": "存活"
+  },
+  {
+    "en": "transparent",
+    "zh": "透明的"
+  },
+  {
+    "en": "painfully",
+    "zh": "痛苦的"
+  },
+  {
+    "en": "convention",
+    "zh": "常規"
+  },
+  {
+    "en": "transition",
+    "zh": "過渡"
+  },
+  {
+    "en": "fetches",
+    "zh": "獲取"
+  },
+  {
+    "en": "inventory",
+    "zh": "存貨"
+  },
+  {
+    "en": "forbidden",
+    "zh": "禁止"
+  },
+  {
+    "en": "bandwidth",
+    "zh": "頻寬"
+  },
+  {
+    "en": "rotation",
+    "zh": "旋轉、輪流"
+  },
+  {
+    "en": "trail",
+    "zh": "蹤跡"
+  },
+  {
+    "en": "mandatory",
+    "zh": "強制"
+  },
+  {
+    "en": "suspend",
+    "zh": "暫停"
+  },
+  {
+    "en": "ultimate",
+    "zh": "最終的"
+  },
+  {
+    "en": "governance",
+    "zh": "治理"
+  },
+  {
+    "en": "adoption",
+    "zh": "採納"
+  },
+  {
+    "en": "revenue",
+    "zh": "收入"
+  },
+  {
+    "en": "verify",
+    "zh": "核實"
+  },
+  {
+    "en": "indeed",
+    "zh": "的確"
+  },
+  {
+    "en": "mandate",
+    "zh": "授權"
+  },
+  {
+    "en": "extras",
+    "zh": "額外附加的"
+  },
+  {
+    "en": "persistent",
+    "zh": "堅持的、固執的"
+  },
+  {
+    "en": "concurrency",
+    "zh": "並發性"
+  },
+  {
+    "en": "rapidly",
+    "zh": "迅速"
+  },
+  {
+    "en": "evolve",
+    "zh": "演化"
+  },
+  {
+    "en": "quotas",
+    "zh": "配額"
+  },
+  {
+    "en": "significantly",
+    "zh": "顯著的"
+  },
+  {
+    "en": "periodically",
+    "zh": "定期地"
+  },
+  {
+    "en": "sense",
+    "zh": "感覺"
+  },
+  {
+    "en": "right away",
+    "zh": "立即"
+  },
+  {
+    "en": "recap",
+    "zh": "回顧"
+  },
+  {
+    "en": "closer",
+    "zh": "貼近"
+  },
+  {
+    "en": "reside",
+    "zh": "居住"
+  },
+  {
+    "en": "one another",
+    "zh": "彼此"
+  },
+  {
+    "en": "explicit",
+    "zh": "明確的"
+  },
+  {
+    "en": "consent",
+    "zh": "同意"
+  },
+  {
+    "en": "depending",
+    "zh": "取決於"
+  },
+  {
+    "en": "indicator",
+    "zh": "指標"
+  },
+  {
+    "en": "resiliency",
+    "zh": "彈性"
+  },
+  {
+    "en": "point",
+    "zh": "觀點"
+  },
+  {
+    "en": "previous",
+    "zh": "先前的"
+  },
+  {
+    "en": "ultimately",
+    "zh": "最終"
+  },
+  {
+    "en": "concrete",
+    "zh": "具體的"
+  },
+  {
+    "en": "virtualization",
+    "zh": "虛擬化"
+  },
+  {
+    "en": "primarily",
+    "zh": "主要的"
+  },
+  {
+    "en": "stable",
+    "zh": "穩定的"
+  },
+  {
+    "en": "distinction",
+    "zh": "差別"
+  },
+  {
+    "en": "fingerprint",
+    "zh": "指紋"
+  },
+  {
+    "en": "authorization",
+    "zh": "授權"
+  },
+  {
+    "en": "curious",
+    "zh": "好奇"
+  },
+  {
+    "en": "centralized",
+    "zh": "集中"
+  },
+  {
+    "en": "federation",
+    "zh": "聯邦"
+  },
+  {
+    "en": "correspond",
+    "zh": "對應"
+  },
+  {
+    "en": "permissions",
+    "zh": "權限"
+  },
+  {
+    "en": "inherit",
+    "zh": "繼承"
+  },
+  {
+    "en": "convenient",
+    "zh": "方便的"
+  },
+  {
+    "en": "respective",
+    "zh": "各別、各自"
+  },
+  {
+    "en": "malicious",
+    "zh": "惡意的"
+  },
+  {
+    "en": "expire",
+    "zh": "到期"
+  },
+  {
+    "en": "demonstration",
+    "zh": "示範"
+  },
+  {
+    "en": "fundamental",
+    "zh": "基本的"
+  },
+  {
+    "en": "prior",
+    "zh": "事先"
+  },
+  {
+    "en": "probably",
+    "zh": "大概"
+  },
+  {
+    "en": "innovate",
+    "zh": "創新"
+  },
+  {
+    "en": "constraints",
+    "zh": "限制"
+  },
+  {
+    "en": "commercial",
+    "zh": "商業的"
+  },
+  {
+    "en": "anticipated",
+    "zh": "預期的"
+  },
+  {
+    "en": "idle",
+    "zh": "閒置的"
+  }
+]
